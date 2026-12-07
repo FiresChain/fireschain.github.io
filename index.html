@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -106,6 +106,7 @@
     }
 
     .nav-dropdown {
+      --menu-gap: 10px;
       position: relative;
       display: flex;
       align-items: center;
@@ -121,9 +122,9 @@
 
     .nav-dropdown-menu {
       position: absolute;
-      top: calc(100% + 10px);
+      top: calc(100% + var(--menu-gap));
       left: 50%;
-      transform: translateX(-50%) translateY(-6px);
+      transform: translateX(-50%);
       min-width: 180px;
       padding: 8px;
       border-radius: 12px;
@@ -132,16 +133,24 @@
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.16s ease, transform 0.16s ease;
+      transition: opacity 0.16s ease;
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* Keep the space above the open menu hoverable during diagonal movement. */
+    .nav-dropdown-menu::before {
+      content: "";
+      position: absolute;
+      inset-inline: -1px;
+      bottom: 100%;
+      height: calc(var(--menu-gap) + 1px);
     }
 
     .nav-dropdown:hover .nav-dropdown-menu,
     .nav-dropdown:focus-within .nav-dropdown-menu {
       opacity: 1;
       pointer-events: auto;
-      transform: translateX(-50%) translateY(0);
     }
 
     .nav-dropdown-menu a {
@@ -165,11 +174,12 @@
     <div class="brand">FiresChain</div>
     <nav class="site-nav" aria-label="Primary">
       <div class="nav-dropdown">
-        <a href="/tools/" aria-label="Tools 工具目录">tools</a>
+        <a href="/tools/" aria-label="Tools directory">Tools</a>
         <div class="nav-dropdown-menu" role="menu" aria-label="Tools menu">
-          <a role="menuitem" href="/tools/">全部工具</a>
+          <a role="menuitem" href="/tools/">All Tools</a>
           <a role="menuitem" href="https://fireschain.org/onmyoji-flow/">onmyoji-flow</a>
           <a role="menuitem" href="https://fireschain.org/onmyoji-yuhun/">onmyoji-yuhun</a>
+          <a role="menuitem" href="https://fireschain.org/onmyoji-team/">onmyoji-team</a>
           <a role="menuitem" href="https://fireschain.org/schulte-table/">schulte-table</a>
         </div>
       </div>

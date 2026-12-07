@@ -1,10 +1,5 @@
 import {button, icon} from './ui.js';
 
-const definitions = {
-  flow: {label: 'Flow', path: '/onmyoji-flow/'},
-  yuhun: {label: 'Yuhun', path: '/onmyoji-yuhun/'},
-  team: {label: 'Team', path: '/onmyoji-team/'}
-};
 let original = false;
 let activePreview = null;
 
@@ -16,8 +11,7 @@ export function syncTheme() {
   page.documentElement.dataset.toolsTheme = original ? 'original' : document.documentElement.dataset.theme;
 }
 
-export function createOriginalApp(id) {
-  const {label, path} = definitions[id];
+export function createOriginalApp({title: label, path}) {
   const url = `https://fireschain.org${path}`;
 
   return {
